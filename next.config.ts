@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
 
-const BACKEND_URL =
+const BACKEND_URL = (
+  process.env.BACKEND_URL_API ||
   process.env.BACKEND_INTERNAL_URL ||
-  process.env.BACKEND_API_URL ||
-  "http://localhost:5000";
-
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000"
+)
+  .trim()
+  .replace(/\/+$/, "");
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
